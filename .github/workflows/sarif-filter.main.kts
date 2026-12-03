@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-@file:DependsOn("com.github.ajalt.clikt:clikt-jvm:5.1.0")
+@file:DependsOn("com.github.ajalt.clikt:clikt-jvm:5.2.1")
 @file:DependsOn("com.squareup.moshi:moshi:1.15.2")
 @file:DependsOn("com.squareup.moshi:moshi-kotlin:1.15.2")
 
