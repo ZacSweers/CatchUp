@@ -125,7 +125,7 @@ internal class TokenManagerImpl(
           return authenticate(request, isAfterRefresh)
         }
     if (clock.now() > expiration) {
-      check(!isAfterRefresh)
+      check(!isAfterRefresh) { "The refreshed token has already expired" }
       refreshToken()
       return authenticate(request, isAfterRefresh)
     } else {
