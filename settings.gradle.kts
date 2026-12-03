@@ -91,7 +91,10 @@ pluginManagement {
     }
 
     // JB Compose Repo
-    maven("https://maven.pkg.jetbrains.space/public/p/compose/dev") { name = "Compose-JB" }
+    maven("https://maven.pkg.jetbrains.space/public/p/compose/dev") {
+      name = "Compose-JB"
+      content { includeGroupAndSubgroups("org.jetbrains.compose") }
+    }
 
     // For Gradle plugins only. Last because this proxies to jcenter >_>
     gradlePluginPortal()
