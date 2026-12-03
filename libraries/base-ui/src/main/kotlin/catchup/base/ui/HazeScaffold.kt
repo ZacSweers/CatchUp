@@ -25,11 +25,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import dev.chrisbanes.haze.HazeDefaults
-import dev.chrisbanes.haze.HazeState
-import dev.chrisbanes.haze.HazeStyle
-import dev.chrisbanes.haze.hazeEffect
+import dev.chrisbanes.haze.HazeInput
+import dev.chrisbanes.haze.blur.HazeBlurStyle
+import dev.chrisbanes.haze.blur.HazeColorEffect
+import dev.chrisbanes.haze.blur.hazeBlur
 import dev.chrisbanes.haze.hazeSource
+import dev.chrisbanes.haze.rememberHazeState
 
 @Composable
 fun HazeScaffold(
@@ -46,29 +47,29 @@ fun HazeScaffold(
   blurBottomBar: Boolean = false,
   content: @Composable (PaddingValues) -> Unit,
 ) {
-  val hazeState = remember { HazeState() }
+  val hazeState = rememberHazeState()
   val bgColor = MaterialTheme.colorScheme.surface
   val style =
-    remember(bgColor, blurTopBar) {
-      HazeStyle(
-        backgroundColor = bgColor,
-        tint = HazeDefaults.tint(containerColor),
-        blurRadius = HazeDefaults.blurRadius,
-        noiseFactor = HazeDefaults.noiseFactor,
-      )
+    remember(bgColor, containerColor) {
+      HazeBlurStyle {
+        backgroundColor(bgColor)
+        colorEffects(
+          listOf(HazeColorEffect.tint(containerColor.copy(alpha = containerColor.alpha * 0.7f)))
+        )
+      }
     }
 
   NestedScaffold(
     modifier = modifier,
     topBar = {
       Box(
-        modifier = Modifier.thenIf(blurTopBar) { hazeEffect(hazeState, style = style) },
+        modifier = Modifier.thenIf(blurTopBar) { hazeBlur(HazeInput.Sources(hazeState), style) },
         content = { topBar() },
       )
     },
     bottomBar = {
       Box(
-        modifier = Modifier.thenIf(blurBottomBar) { hazeEffect(hazeState, style) },
+        modifier = Modifier.thenIf(blurBottomBar) { hazeBlur(HazeInput.Sources(hazeState), style) },
         content = { bottomBar() },
       )
     },

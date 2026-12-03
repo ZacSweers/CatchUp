@@ -47,6 +47,6 @@ dependencies {
   implementation(libs.androidx.compose.materialIcons)
   implementation(libs.androidx.compose.uiTooling)
   implementation(libs.androidx.core)
-  implementation(libs.haze)
+  implementation(libs.haze.blur)
   implementation(libs.kotlin.coroutines)
 }
