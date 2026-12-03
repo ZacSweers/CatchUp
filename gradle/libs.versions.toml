@@ -42,7 +42,7 @@ sortDependencies = "0.21.0"
 sqldelight = "2.4.1"
 telephoto = "0.19.0"
 tikxml = "0.8.15"
-xerial = "3.53.4.0"
+xerial = "3.54.1.0"
 collapsingToolbar = "2.3.5"
 
 [plugins]
