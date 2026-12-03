@@ -175,9 +175,8 @@ public final class BindingGraphVisualizer implements BindingGraphPlugin {
       if (!attributes.isEmpty()) {
         writer.print(
             attributes.entrySet().stream()
-                .map(
-                    entry ->
-                        String.format("%s=%s", entry.getKey(), quote(entry.getValue().toString())))
+                .map(entry ->
+                    String.format("%s=%s", entry.getKey(), quote(entry.getValue().toString())))
                 .collect(Collectors.joining(", ", " [", "]")));
       }
       writer.println();
@@ -221,19 +220,18 @@ public final class BindingGraphVisualizer implements BindingGraphPlugin {
         Iterator<String> colors = Iterators.cycle(COMPONENT_COLORS);
         bindingGraph.network().nodes().stream()
             .collect(groupingBy(Node::componentPath))
-            .forEach(
-                (component, networkNodes) -> {
-                  DotGraph subgraph = subgraph(component);
-                  subgraph.add(
-                      new DotStatement<>("node")
-                          .addAttribute("style", "filled")
-                          .addAttribute("shape", "box")
-                          .addAttribute("fillcolor", colors.next()));
-                  subgraph.add(new DotStatement<>("graph").addAttribute("label", component));
-                  for (Node node : networkNodes) {
-                    subgraph.add(dotNode(node));
-                  }
-                });
+            .forEach((component, networkNodes) -> {
+              DotGraph subgraph = subgraph(component);
+              subgraph.add(
+                  new DotStatement<>("node")
+                      .addAttribute("style", "filled")
+                      .addAttribute("shape", "box")
+                      .addAttribute("fillcolor", colors.next()));
+              subgraph.add(new DotStatement<>("graph").addAttribute("label", component));
+              for (Node node : networkNodes) {
+                subgraph.add(dotNode(node));
+              }
+            });
         for (Edge edge : bindingGraph.network().edges()) {
           dotEdge(edge).ifPresent(graph::add);
         }
