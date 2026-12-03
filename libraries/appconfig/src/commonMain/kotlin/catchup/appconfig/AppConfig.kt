@@ -55,7 +55,7 @@ interface EmptyAppConfig : AppConfig {
 
 @Suppress("unused")
 fun <T> AppConfig.requireMetadata(key: Any): T {
-  return requireNotNull(readMetadata(key))
+  return requireNotNull(readMetadata(key)) { "Missing metadata for $key" }
 }
 
 @Suppress("UNCHECKED_CAST", "unused")

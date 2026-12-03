@@ -26,7 +26,7 @@ class LruCache<K : Any, V : Any>(private val cacheSize: Int) :
   ) {
 
   init {
-    require(cacheSize >= 0)
+    require(cacheSize >= 0) { "Cache size must be nonnegative: $cacheSize" }
   }
 
   override fun removeEldestEntry(eldest: Map.Entry<K, V>): Boolean {
