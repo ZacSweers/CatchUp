@@ -15,9 +15,9 @@
  */
 // Gradle plugin repo required for the module-graph-assert plugin dep
 @file:Repository("https://plugins.gradle.org/m2")
-@file:DependsOn("com.slack.foundry:cli:0.36.0")
+@file:DependsOn("com.slack.foundry:cli:0.38.0")
 @file:DependsOn("com.slack.foundry:skippy:0.38.0")
-@file:DependsOn("com.github.ajalt.clikt:clikt-jvm:5.1.0")
+@file:DependsOn("com.github.ajalt.clikt:clikt-jvm:5.2.1")
 @file:DependsOn("com.fueledbycaffeine.spotlight:buildscript-utils:1.8.0")
 
 import com.fueledbycaffeine.spotlight.buildscript.GradlePath
