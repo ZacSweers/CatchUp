@@ -91,7 +91,10 @@ pluginManagement {
     }
 
     // JB Compose Repo
-    maven("https://maven.pkg.jetbrains.space/public/p/compose/dev") { name = "Compose-JB" }
+    maven("https://maven.pkg.jetbrains.space/public/p/compose/dev") {
+      name = "Compose-JB"
+      content { includeGroupAndSubgroups("org.jetbrains.compose") }
+    }
 
     // For Gradle plugins only. Last because this proxies to jcenter >_>
     gradlePluginPortal()
@@ -205,7 +208,7 @@ dependencyResolutionManagement {
 }
 
 plugins {
-  id("com.gradle.develocity") version "4.5.0"
+  id("com.gradle.develocity") version "4.6.1"
   id("com.fueledbycaffeine.spotlight") version "1.8.0"
 }
 

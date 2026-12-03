@@ -1,20 +1,20 @@
 [versions]
 accompanist = "0.37.3"
-agp = "9.3.2"
+agp = "9.5.3"
 androidx-activity = "1.14.0-alpha03"
 androidx-core = "1.20.0-rc01"
 androidx-sqlite = "2.8.0-alpha04"
 appcompat = "1.8.0"
 benchmark = "1.6.0-alpha03"
 bouncycastle = "1.87"
-compose-material3 = "1.4.0"
+compose-material3 = "1.5.0"
 emoji = "1.2.0"
 apollo = "5.2.0"
 circuit = "0.40.0"
 coil = "2.7.0"
-compose = "1.12.1"
+compose = "1.13.1"
 compose-jb = "1.13.0"
-compose-jb-material3 = "1.9.0"
+compose-jb-material3 = "1.13.0"
 corbind = "1.13.0"
 coroutines = "1.11.0"
 dagger = "2.61"
@@ -202,7 +202,7 @@ errorProneAnnotations = "com.google.errorprone:error_prone_annotations:2.53.0"
 
 fileSize = "me.saket.filesize:filesize:1.2.0"
 
-haze = "dev.chrisbanes.haze:haze:1.7.3"
+haze-blur = "dev.chrisbanes.haze:haze-blur:2.2.0"
 
 javaxInject = "javax.inject:javax.inject:1"
 
