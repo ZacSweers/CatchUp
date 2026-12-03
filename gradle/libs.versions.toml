@@ -227,7 +227,7 @@ misc-leakCanaryObjectWatcherAndroid = { module = "com.squareup.leakcanary:leakca
 misc-bugsnag = "com.bugsnag:bugsnag-android:6.28.1"
 misc-byteunits = "com.jakewharton.byteunits:byteunits:0.9.1"
 
-misc-debug-soLoader = "com.facebook.soloader:soloader:0.12.1"
+misc-debug-soLoader = "com.facebook.soloader:soloader:0.13.0"
 misc-debug-guava = "com.google.guava:guava:33.7.2-jre"
 misc-debug-processPhoenix = "com.jakewharton:process-phoenix:3.0.0"
 misc-debug-telescope = "com.mattprecious.telescope:telescope:2.4.0"
