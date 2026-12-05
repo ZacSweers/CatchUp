@@ -99,6 +99,14 @@ jobs:
       - name: Build and run tests
         run: ./gradlew check ${{ env.APP_TARGET }} globalCiLint globalCiUnitTest --continue --quiet -Pslack.avoidance.affectedProjectsFile=build/skippy/merged/affected_projects.txt
 
+      - name: Upload release APK
+        if: success() && env.APP_TARGET != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: catchup-release-apk
+          path: app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+
       - name: Filter sarif
         if: always() && github.event_name == 'pull_request'
         run: |
