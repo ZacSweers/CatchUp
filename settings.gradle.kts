@@ -46,18 +46,35 @@ pluginManagement {
       mavenLocal()
     }
 
-    // Maven central
-    mavenCentral()
+    // Keep the snapshot and local repositories eligible for these groups.
+    mavenCentral {
+      content {
+        includeGroupByRegex("(app|eu|jakarta|javax|commons-(codec|io|logging))(\\..*)?")
+        includeModule("com.gradle", "develocity-gradle-plugin-adapters")
+        includeGroupByRegex(
+          "com\\.(almworks|apollographql|autonomousapps|bugsnag|fasterxml|fueledbycaffeine|github|googlecode|gradleup|ibm|osacky|slack|squareup|sun|tickaroo)(\\..*)?"
+        )
+        includeGroupByRegex(
+          "com\\.google\\.(auto|code|crypto|dagger|devtools|errorprone|flatbuffers|guava|j2objc|jimfs|protobuf|testparameterinjector)(\\..*)?"
+        )
+        includeGroupAndSubgroups("dev.drewhamilton")
+        includeGroupAndSubgroups("dev.lysine")
+        includeGroupByRegex("dev\\.zacsweers\\.(metro|moshix|redacted)(\\..*)?")
+        includeGroupAndSubgroups("io.github")
+        includeGroupAndSubgroups("io.reactivex")
+        includeGroupAndSubgroups("net.java")
+        includeGroupAndSubgroups("net.sf")
+        includeGroupByRegex(
+          "org\\.(apache|apfloat|bitbucket|bouncycastle|checkerframework|codehaus|conscrypt|eclipse|glassfish|jdom|jetbrains|jgrapht|jheaps|jspecify|junit|jvnet|ow2|reactivestreams|robolectric|slf4j|sonatype|tensorflow|xerial|yaml|zeroturnaround)(\\..*)?"
+        )
+      }
+    }
 
-    // Google/Firebase/GMS/Androidx libraries
-    // Note that we don't use exclusiveContent for androidx libraries so that snapshots work
     google {
       content {
-        includeGroupByRegex("androidx.*")
-        includeGroupByRegex("com\\.google.*")
-        includeGroupByRegex("com\\.android.*")
-        includeGroupByRegex("android\\.arch.*")
-        includeGroupByRegex("org\\.chromium.*")
+        includeGroupAndSubgroups("androidx")
+        includeGroupAndSubgroups("com.android")
+        includeGroupAndSubgroups("com.google.testing")
       }
     }
 
@@ -96,8 +113,15 @@ pluginManagement {
       content { includeGroupAndSubgroups("org.jetbrains.compose") }
     }
 
-    // For Gradle plugins only. Last because this proxies to jcenter >_>
-    gradlePluginPortal()
+    gradlePluginPortal {
+      content {
+        includeModule("com.gradle", "develocity-gradle-plugin")
+        includeGroupAndSubgroups("com.gradle.develocity")
+        includeGroupAndSubgroups("com.jraska")
+        includeGroupAndSubgroups("gradle")
+        includeGroupAndSubgroups("org.gradle")
+      }
+    }
   }
 }
 
@@ -158,18 +182,32 @@ dependencyResolutionManagement {
       mavenLocal()
     }
 
-    mavenCentral()
+    // Keep the snapshot and local repositories eligible for these groups.
+    mavenCentral {
+      content {
+        includeGroupByRegex("(app|jakarta|javax|junit|me|ru|commons-(codec|io|logging))(\\..*)?")
+        includeGroupAndSubgroups("co.touchlab")
+        includeGroupByRegex(
+          "com\\.(apollographql|benasher44|bugsnag|facebook|getkeepsafe|github|gradleup|jakewharton|mattprecious|mikepenz|serjltt|slack|squareup|sun|tickaroo)(\\..*)?"
+        )
+        includeGroupByRegex(
+          "com\\.google\\.(accompanist|auto|code|devtools|errorprone|guava|j2objc|jimfs|protobuf|truth)(\\..*)?"
+        )
+        includeGroupByRegex("dev\\.(chrisbanes|drewhamilton|lysine|zacsweers)(\\..*)?")
+        includeGroupByRegex("io\\.(coil-kt|github|netty)(\\..*)?")
+        includeGroupAndSubgroups("net.java")
+        includeGroupAndSubgroups("net.sf")
+        includeGroupByRegex(
+          "org\\.(apache|bouncycastle|checkerframework|eclipse|glassfish|hamcrest|jetbrains|jsoup|jspecify|junit|jvnet|ow2|sonatype|unbescape)(\\..*)?"
+        )
+      }
+    }
 
-    // Google/Firebase/GMS/Androidx libraries
-    // Note that we don't use exclusiveContent for androidx libraries so that snapshots work
     google {
       content {
-        includeGroupByRegex("androidx.*")
-        includeGroupByRegex("com\\.google.*")
-        includeGroupByRegex("com\\.android.*")
-        includeGroupByRegex("android\\.arch.*")
-        includeGroupByRegex("org\\.chromium.*")
-        includeModule("com.google.android.flexbox", "flexbox")
+        includeGroupAndSubgroups("androidx")
+        includeGroupAndSubgroups("com.android")
+        includeGroupByRegex("com\\.google\\.(android|firebase)(\\..*)?")
       }
     }
 
@@ -203,7 +241,10 @@ dependencyResolutionManagement {
     }
 
     // JB Compose Repo
-    maven("https://maven.pkg.jetbrains.space/public/p/compose/dev") { name = "Compose-JB" }
+    maven("https://maven.pkg.jetbrains.space/public/p/compose/dev") {
+      name = "Compose-JB"
+      content { includeGroupAndSubgroups("org.jetbrains.compose") }
+    }
   }
 }
 
