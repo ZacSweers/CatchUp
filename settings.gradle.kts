@@ -191,14 +191,14 @@ dependencyResolutionManagement {
           "com\\.(apollographql|benasher44|bugsnag|facebook|getkeepsafe|github|gradleup|jakewharton|mattprecious|mikepenz|serjltt|slack|squareup|sun|tickaroo)(\\..*)?"
         )
         includeGroupByRegex(
-          "com\\.google\\.(accompanist|auto|code|devtools|errorprone|guava|j2objc|jimfs|protobuf|truth)(\\..*)?"
+          "com\\.google\\.(accompanist|auto|code|dagger|devtools|errorprone|guava|j2objc|jimfs|protobuf|truth)(\\..*)?"
         )
         includeGroupByRegex("dev\\.(chrisbanes|drewhamilton|lysine|zacsweers)(\\..*)?")
         includeGroupByRegex("io\\.(coil-kt|github|netty)(\\..*)?")
         includeGroupAndSubgroups("net.java")
         includeGroupAndSubgroups("net.sf")
         includeGroupByRegex(
-          "org\\.(apache|bouncycastle|checkerframework|eclipse|glassfish|hamcrest|jetbrains|jsoup|jspecify|junit|jvnet|ow2|sonatype|unbescape)(\\..*)?"
+          "org\\.(apache|bouncycastle|checkerframework|eclipse|glassfish|hamcrest|jetbrains|jsoup|jspecify|junit|jvnet|ow2|sonatype|unbescape|xerial)(\\..*)?"
         )
       }
     }
