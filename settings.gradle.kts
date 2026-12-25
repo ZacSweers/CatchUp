@@ -49,7 +49,7 @@ pluginManagement {
     // Keep the snapshot and local repositories eligible for these groups.
     mavenCentral {
       content {
-        includeGroupAndSubgroups("app")
+        includeGroupAndSubgroups("app.cash")
         includeGroupAndSubgroups("com.almworks")
         includeGroupAndSubgroups("com.apollographql")
         includeGroupAndSubgroups("com.autonomousapps")
@@ -86,7 +86,7 @@ pluginManagement {
         includeGroupAndSubgroups("dev.zacsweers.metro")
         includeGroupAndSubgroups("dev.zacsweers.moshix")
         includeGroupAndSubgroups("dev.zacsweers.redacted")
-        includeGroupAndSubgroups("eu")
+        includeGroupAndSubgroups("eu.jrie")
         includeGroupAndSubgroups("io.github")
         includeGroupAndSubgroups("io.reactivex")
         includeGroupAndSubgroups("jakarta")
@@ -236,7 +236,7 @@ dependencyResolutionManagement {
     // Keep the snapshot and local repositories eligible for these groups.
     mavenCentral {
       content {
-        includeGroupAndSubgroups("app")
+        includeGroupAndSubgroups("app.cash")
         includeGroupAndSubgroups("co.touchlab")
         includeGroupAndSubgroups("com.apollographql")
         includeGroupAndSubgroups("com.benasher44")
