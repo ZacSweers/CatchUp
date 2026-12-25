@@ -28,8 +28,11 @@ pluginManagement {
   }
 
   repositories {
+    val snapshots = hasProperty("foundry.gradle.enableSnapshots")
+    val local = hasProperty("catchup.config.enableMavenLocal")
+
     // Snapshots
-    if (hasProperty("foundry.gradle.enableSnapshots")) {
+    if (snapshots) {
       maven(findProperty("catchup.mavenUrls.snapshots.sonatype")!!) {
         name = "snapshots-maven-central"
         mavenContent { snapshotsOnly() }
@@ -42,22 +45,107 @@ pluginManagement {
     }
 
     // MavenLocal, used when consuming a locally-installed artifact
-    if (hasProperty("catchup.config.enableMavenLocal")) {
+    if (local) {
       mavenLocal()
     }
 
-    // Maven central
-    mavenCentral()
+    // Keep the snapshot and local repositories eligible for these groups.
+    fun ArtifactRepository.exclusiveUnlessOverridden(
+      groups: Action<InclusiveRepositoryContentDescriptor>
+    ) {
+      if (snapshots || local) {
+        content(groups)
+      } else {
+        exclusiveContent {
+          forRepositories(this@exclusiveUnlessOverridden)
+          filter(groups)
+        }
+      }
+    }
 
-    // Google/Firebase/GMS/Androidx libraries
-    // Note that we don't use exclusiveContent for androidx libraries so that snapshots work
+    mavenCentral {
+      // Kotlin dev and Compose builds can also come from JetBrains.
+      content { includeGroupAndSubgroups("org.jetbrains") }
+      exclusiveUnlessOverridden {
+        includeGroupAndSubgroups("app.cash")
+        includeGroupAndSubgroups("com.almworks")
+        includeGroupAndSubgroups("com.apollographql")
+        includeGroupAndSubgroups("com.autonomousapps")
+        includeGroupAndSubgroups("com.bugsnag")
+        includeGroupAndSubgroups("com.fasterxml")
+        includeGroupAndSubgroups("com.fueledbycaffeine")
+        includeGroupAndSubgroups("com.github")
+        includeGroupAndSubgroups("com.google.auto")
+        includeGroupAndSubgroups("com.google.code")
+        includeGroupAndSubgroups("com.google.crypto")
+        includeGroupAndSubgroups("com.google.dagger")
+        includeGroupAndSubgroups("com.google.devtools")
+        includeGroupAndSubgroups("com.google.errorprone")
+        includeGroupAndSubgroups("com.google.flatbuffers")
+        includeGroupAndSubgroups("com.google.guava")
+        includeGroupAndSubgroups("com.google.j2objc")
+        includeGroupAndSubgroups("com.google.jimfs")
+        includeGroupAndSubgroups("com.google.protobuf")
+        includeGroupAndSubgroups("com.google.testparameterinjector")
+        includeGroupAndSubgroups("com.googlecode")
+        includeModule("com.gradle", "develocity-gradle-plugin-adapters")
+        includeGroupAndSubgroups("com.gradleup")
+        includeGroupAndSubgroups("com.ibm")
+        includeGroupAndSubgroups("com.osacky")
+        includeGroupAndSubgroups("com.slack")
+        includeGroupAndSubgroups("com.squareup")
+        includeGroupAndSubgroups("com.sun")
+        includeGroupAndSubgroups("com.tickaroo")
+        includeGroupAndSubgroups("commons-codec")
+        includeGroupAndSubgroups("commons-io")
+        includeGroupAndSubgroups("commons-logging")
+        includeGroupAndSubgroups("dev.drewhamilton")
+        includeGroupAndSubgroups("dev.lysine")
+        includeGroupAndSubgroups("dev.zacsweers.metro")
+        includeGroupAndSubgroups("dev.zacsweers.moshix")
+        includeGroupAndSubgroups("dev.zacsweers.redacted")
+        includeGroupAndSubgroups("eu.jrie")
+        includeGroupAndSubgroups("io.github")
+        includeGroupAndSubgroups("io.reactivex")
+        includeGroupAndSubgroups("jakarta")
+        includeGroupAndSubgroups("javax")
+        includeGroupAndSubgroups("net.java")
+        includeGroupAndSubgroups("net.sf")
+        includeGroupAndSubgroups("org.apache")
+        includeGroupAndSubgroups("org.apfloat")
+        includeGroupAndSubgroups("org.bitbucket")
+        includeGroupAndSubgroups("org.bouncycastle")
+        includeGroupAndSubgroups("org.checkerframework")
+        includeGroupAndSubgroups("org.codehaus")
+        includeGroupAndSubgroups("org.conscrypt")
+        includeGroupAndSubgroups("org.eclipse")
+        includeGroupAndSubgroups("org.glassfish")
+        includeGroupAndSubgroups("org.jdom")
+        includeGroupAndSubgroups("org.jgrapht")
+        includeGroupAndSubgroups("org.jheaps")
+        includeGroupAndSubgroups("org.jspecify")
+        includeGroupAndSubgroups("org.junit")
+        includeGroupAndSubgroups("org.jvnet")
+        includeGroupAndSubgroups("org.ow2")
+        includeGroupAndSubgroups("org.reactivestreams")
+        includeGroupAndSubgroups("org.robolectric")
+        includeGroupAndSubgroups("org.slf4j")
+        includeGroupAndSubgroups("org.sonatype")
+        includeGroupAndSubgroups("org.tensorflow")
+        includeGroupAndSubgroups("org.xerial")
+        includeGroupAndSubgroups("org.yaml")
+        includeGroupAndSubgroups("org.zeroturnaround")
+      }
+    }
+
     google {
+      // Leave the Compose compiler and R8 repositories eligible.
       content {
-        includeGroupByRegex("androidx.*")
-        includeGroupByRegex("com\\.google.*")
-        includeGroupByRegex("com\\.android.*")
-        includeGroupByRegex("android\\.arch.*")
-        includeGroupByRegex("org\\.chromium.*")
+        includeGroupAndSubgroups("androidx")
+        includeGroupAndSubgroups("com.android")
+      }
+      exclusiveUnlessOverridden {
+        includeGroupAndSubgroups("com.google.testing")
       }
     }
 
@@ -96,8 +184,15 @@ pluginManagement {
       content { includeGroupAndSubgroups("org.jetbrains.compose") }
     }
 
-    // For Gradle plugins only. Last because this proxies to jcenter >_>
-    gradlePluginPortal()
+    gradlePluginPortal {
+      exclusiveUnlessOverridden {
+        includeModule("com.gradle", "develocity-gradle-plugin")
+        includeGroupAndSubgroups("com.gradle.develocity")
+        includeGroupAndSubgroups("com.jraska")
+        includeGroupAndSubgroups("gradle")
+        includeGroupAndSubgroups("org.gradle")
+      }
+    }
   }
 }
 
@@ -140,8 +235,11 @@ dependencyResolutionManagement {
     // Snapshots/local go first in order to preempt other repos that may contain unscrupulous
     // snapshot artifacts
 
+    val snapshots = hasProperty("foundry.gradle.enableSnapshots")
+    val local = hasProperty("catchup.config.enableMavenLocal")
+
     // Snapshots
-    if (hasProperty("foundry.gradle.enableSnapshots")) {
+    if (snapshots) {
       maven(findProperty("catchup.mavenUrls.snapshots.sonatype")!!) {
         name = "snapshots-maven-central"
         mavenContent { snapshotsOnly() }
@@ -154,22 +252,99 @@ dependencyResolutionManagement {
     }
 
     // MavenLocal, used when consuming a locally-installed artifact
-    if (hasProperty("catchup.config.enableMavenLocal")) {
+    if (local) {
       mavenLocal()
     }
 
-    mavenCentral()
+    // Keep the snapshot and local repositories eligible for these groups.
+    fun ArtifactRepository.exclusiveUnlessOverridden(
+      groups: Action<InclusiveRepositoryContentDescriptor>
+    ) {
+      if (snapshots || local) {
+        content(groups)
+      } else {
+        exclusiveContent {
+          forRepositories(this@exclusiveUnlessOverridden)
+          filter(groups)
+        }
+      }
+    }
 
-    // Google/Firebase/GMS/Androidx libraries
-    // Note that we don't use exclusiveContent for androidx libraries so that snapshots work
+    mavenCentral {
+      // Kotlin dev and Compose builds can also come from JetBrains.
+      content { includeGroupAndSubgroups("org.jetbrains") }
+      exclusiveUnlessOverridden {
+        includeGroupAndSubgroups("app.cash")
+        includeGroupAndSubgroups("co.touchlab")
+        includeGroupAndSubgroups("com.apollographql")
+        includeGroupAndSubgroups("com.benasher44")
+        includeGroupAndSubgroups("com.bugsnag")
+        includeGroupAndSubgroups("com.facebook")
+        includeGroupAndSubgroups("com.getkeepsafe")
+        includeGroupAndSubgroups("com.github")
+        includeGroupAndSubgroups("com.google.accompanist")
+        includeGroupAndSubgroups("com.google.auto")
+        includeGroupAndSubgroups("com.google.code")
+        includeGroupAndSubgroups("com.google.dagger")
+        includeGroupAndSubgroups("com.google.devtools")
+        includeGroupAndSubgroups("com.google.errorprone")
+        includeGroupAndSubgroups("com.google.guava")
+        includeGroupAndSubgroups("com.google.j2objc")
+        includeGroupAndSubgroups("com.google.jimfs")
+        includeGroupAndSubgroups("com.google.protobuf")
+        includeGroupAndSubgroups("com.google.truth")
+        includeGroupAndSubgroups("com.gradleup")
+        includeGroupAndSubgroups("com.jakewharton")
+        includeGroupAndSubgroups("com.mattprecious")
+        includeGroupAndSubgroups("com.mikepenz")
+        includeGroupAndSubgroups("com.serjltt")
+        includeGroupAndSubgroups("com.slack")
+        includeGroupAndSubgroups("com.squareup")
+        includeGroupAndSubgroups("com.sun")
+        includeGroupAndSubgroups("com.tickaroo")
+        includeGroupAndSubgroups("commons-codec")
+        includeGroupAndSubgroups("commons-io")
+        includeGroupAndSubgroups("commons-logging")
+        includeGroupAndSubgroups("dev.chrisbanes")
+        includeGroupAndSubgroups("dev.drewhamilton")
+        includeGroupAndSubgroups("dev.lysine")
+        includeGroupAndSubgroups("dev.zacsweers")
+        includeGroupAndSubgroups("io.coil-kt")
+        includeGroupAndSubgroups("io.github")
+        includeGroupAndSubgroups("io.netty")
+        includeGroupAndSubgroups("jakarta")
+        includeGroupAndSubgroups("javax")
+        includeGroupAndSubgroups("junit")
+        includeGroupAndSubgroups("me")
+        includeGroupAndSubgroups("net.java")
+        includeGroupAndSubgroups("net.sf")
+        includeGroupAndSubgroups("org.apache")
+        includeGroupAndSubgroups("org.bouncycastle")
+        includeGroupAndSubgroups("org.checkerframework")
+        includeGroupAndSubgroups("org.eclipse")
+        includeGroupAndSubgroups("org.glassfish")
+        includeGroupAndSubgroups("org.hamcrest")
+        includeGroupAndSubgroups("org.jsoup")
+        includeGroupAndSubgroups("org.jspecify")
+        includeGroupAndSubgroups("org.junit")
+        includeGroupAndSubgroups("org.jvnet")
+        includeGroupAndSubgroups("org.ow2")
+        includeGroupAndSubgroups("org.sonatype")
+        includeGroupAndSubgroups("org.unbescape")
+        includeGroupAndSubgroups("org.xerial")
+        includeGroupAndSubgroups("ru")
+      }
+    }
+
     google {
+      // Leave the Compose compiler and R8 repositories eligible.
       content {
-        includeGroupByRegex("androidx.*")
-        includeGroupByRegex("com\\.google.*")
-        includeGroupByRegex("com\\.android.*")
-        includeGroupByRegex("android\\.arch.*")
-        includeGroupByRegex("org\\.chromium.*")
-        includeModule("com.google.android.flexbox", "flexbox")
+        includeGroupAndSubgroups("androidx")
+        includeGroupAndSubgroups("com.android")
+      }
+      exclusiveUnlessOverridden {
+        includeGroupAndSubgroups("com.google.android")
+        includeGroupAndSubgroups("com.google.firebase")
       }
     }
 
@@ -203,7 +378,10 @@ dependencyResolutionManagement {
     }
 
     // JB Compose Repo
-    maven("https://maven.pkg.jetbrains.space/public/p/compose/dev") { name = "Compose-JB" }
+    maven("https://maven.pkg.jetbrains.space/public/p/compose/dev") {
+      name = "Compose-JB"
+      content { includeGroupAndSubgroups("org.jetbrains.compose") }
+    }
   }
 }
 
