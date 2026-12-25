@@ -28,8 +28,11 @@ pluginManagement {
   }
 
   repositories {
+    val snapshots = hasProperty("foundry.gradle.enableSnapshots")
+    val local = hasProperty("catchup.config.enableMavenLocal")
+
     // Snapshots
-    if (hasProperty("foundry.gradle.enableSnapshots")) {
+    if (snapshots) {
       maven(findProperty("catchup.mavenUrls.snapshots.sonatype")!!) {
         name = "snapshots-maven-central"
         mavenContent { snapshotsOnly() }
@@ -42,13 +45,28 @@ pluginManagement {
     }
 
     // MavenLocal, used when consuming a locally-installed artifact
-    if (hasProperty("catchup.config.enableMavenLocal")) {
+    if (local) {
       mavenLocal()
     }
 
     // Keep the snapshot and local repositories eligible for these groups.
+    fun ArtifactRepository.exclusiveUnlessOverridden(
+      groups: Action<InclusiveRepositoryContentDescriptor>
+    ) {
+      if (snapshots || local) {
+        content(groups)
+      } else {
+        exclusiveContent {
+          forRepositories(this@exclusiveUnlessOverridden)
+          filter(groups)
+        }
+      }
+    }
+
     mavenCentral {
-      content {
+      // Kotlin dev and Compose builds can also come from JetBrains.
+      content { includeGroupAndSubgroups("org.jetbrains") }
+      exclusiveUnlessOverridden {
         includeGroupAndSubgroups("app.cash")
         includeGroupAndSubgroups("com.almworks")
         includeGroupAndSubgroups("com.apollographql")
@@ -103,7 +121,6 @@ pluginManagement {
         includeGroupAndSubgroups("org.eclipse")
         includeGroupAndSubgroups("org.glassfish")
         includeGroupAndSubgroups("org.jdom")
-        includeGroupAndSubgroups("org.jetbrains")
         includeGroupAndSubgroups("org.jgrapht")
         includeGroupAndSubgroups("org.jheaps")
         includeGroupAndSubgroups("org.jspecify")
@@ -122,9 +139,12 @@ pluginManagement {
     }
 
     google {
+      // Leave the Compose compiler and R8 repositories eligible.
       content {
         includeGroupAndSubgroups("androidx")
         includeGroupAndSubgroups("com.android")
+      }
+      exclusiveUnlessOverridden {
         includeGroupAndSubgroups("com.google.testing")
       }
     }
@@ -165,7 +185,7 @@ pluginManagement {
     }
 
     gradlePluginPortal {
-      content {
+      exclusiveUnlessOverridden {
         includeModule("com.gradle", "develocity-gradle-plugin")
         includeGroupAndSubgroups("com.gradle.develocity")
         includeGroupAndSubgroups("com.jraska")
@@ -215,8 +235,11 @@ dependencyResolutionManagement {
     // Snapshots/local go first in order to preempt other repos that may contain unscrupulous
     // snapshot artifacts
 
+    val snapshots = hasProperty("foundry.gradle.enableSnapshots")
+    val local = hasProperty("catchup.config.enableMavenLocal")
+
     // Snapshots
-    if (hasProperty("foundry.gradle.enableSnapshots")) {
+    if (snapshots) {
       maven(findProperty("catchup.mavenUrls.snapshots.sonatype")!!) {
         name = "snapshots-maven-central"
         mavenContent { snapshotsOnly() }
@@ -229,13 +252,28 @@ dependencyResolutionManagement {
     }
 
     // MavenLocal, used when consuming a locally-installed artifact
-    if (hasProperty("catchup.config.enableMavenLocal")) {
+    if (local) {
       mavenLocal()
     }
 
     // Keep the snapshot and local repositories eligible for these groups.
+    fun ArtifactRepository.exclusiveUnlessOverridden(
+      groups: Action<InclusiveRepositoryContentDescriptor>
+    ) {
+      if (snapshots || local) {
+        content(groups)
+      } else {
+        exclusiveContent {
+          forRepositories(this@exclusiveUnlessOverridden)
+          filter(groups)
+        }
+      }
+    }
+
     mavenCentral {
-      content {
+      // Kotlin dev and Compose builds can also come from JetBrains.
+      content { includeGroupAndSubgroups("org.jetbrains") }
+      exclusiveUnlessOverridden {
         includeGroupAndSubgroups("app.cash")
         includeGroupAndSubgroups("co.touchlab")
         includeGroupAndSubgroups("com.apollographql")
@@ -286,7 +324,6 @@ dependencyResolutionManagement {
         includeGroupAndSubgroups("org.eclipse")
         includeGroupAndSubgroups("org.glassfish")
         includeGroupAndSubgroups("org.hamcrest")
-        includeGroupAndSubgroups("org.jetbrains")
         includeGroupAndSubgroups("org.jsoup")
         includeGroupAndSubgroups("org.jspecify")
         includeGroupAndSubgroups("org.junit")
@@ -300,9 +337,12 @@ dependencyResolutionManagement {
     }
 
     google {
+      // Leave the Compose compiler and R8 repositories eligible.
       content {
         includeGroupAndSubgroups("androidx")
         includeGroupAndSubgroups("com.android")
+      }
+      exclusiveUnlessOverridden {
         includeGroupAndSubgroups("com.google.android")
         includeGroupAndSubgroups("com.google.firebase")
       }
